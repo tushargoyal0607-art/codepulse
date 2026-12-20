@@ -10,8 +10,16 @@ Competitive programmers often solve hundreds of problems on Codeforces without s
 
 - **Incremental Codeforces Sync**: Pulls submission history via the Codeforces `user.status` API and tracks only new submissions after initial import.
 - **Weak-Tag Analytics**: Aggregates verdicts, acceptance rates, and failure patterns by problem tag and rating band.
-- **Capped SM-2 Upsolve Queue**: Schedules unsolved or struggled problems with the SuperMemo-2 algorithm and enforces a daily review cap to keep upsolving sustainable.
+- **Capped SM-2 Upsolve Queue**: Schedules unsolved or struggled problems with the SuperMemo 2 (SM-2) algorithm and enforces a daily review cap to keep upsolving sustainable.
 - **AI Mistake Notes**: Captures failure categories (e.g., edge cases, time limit, wrong greedy, implementation bug) and concise takeaway notes per problem.
+
+### SuperMemo 2 (SM-2) Upsolve Queue
+
+SM-2 stands for **SuperMemo 2**, a spaced-repetition algorithm created by Piotr Woźniak in 1987. CodePulse uses it to schedule when to re-solve or review failed and struggled Codeforces problems based on a recall rating from `0–5`:
+
+- **Easy recall (`5`)**: Expands review intervals (`1d → 6d → 15d → ~1 month`).
+- **Struggled (`< 3`)**: Resets the review interval back to `1d`.
+- **Daily cap**: Capped at `3 problems/day` so overdue reviews don't pile up.
 
 ## Tech Stack
 
