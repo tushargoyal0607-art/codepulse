@@ -3,7 +3,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/codepulse")
+MONGO_URI = os.getenv("MONGO_URI", os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017"))
+DB_NAME = os.getenv("DB_NAME", "codepulse")
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
